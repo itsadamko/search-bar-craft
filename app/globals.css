@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  /* Canvas */
+  --canvas: #09090b;
+  --canvas-deep: #030303;
+
+  /* Craft accent (violet) + live indicator (emerald) */
+  --accent: 167 139 250;
+  --accent-soft: 139 92 246;
+  --live: 52 211 153;
+
+  /* The single easing curve every "$10k" transition is built on */
+  --ease-craft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background: var(--canvas);
+}
+
+body {
+  color: #e4e4e7;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.28);
+  color: #fff;
+}
+
+/* ---------------------------------------------------------------
+   Canvas: fine grid + radial falloff so lighting effects read on video
+---------------------------------------------------------------- */
+.canvas-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-position: center center;
+  -webkit-mask-image: radial-gradient(
+    ellipse 90% 65% at 50% 45%,
+    #000 20%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    ellipse 90% 65% at 50% 45%,
+    #000 20%,
+    transparent 78%
+  );
+}
+
+.canvas-vignette {
+  background:
+    radial-gradient(
+      ellipse 60% 50% at 72% 38%,
+      rgb(var(--accent-soft) / 0.1),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 70% 60% at 50% 120%,
+      rgba(0, 0, 0, 0.9),
+      transparent 60%
+    );
+}
+
+/* Soft breathing halo behind the crafted search icon when focused */
+@keyframes craft-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+.craft-pulse {
+  animation: craft-pulse 2.4s var(--ease-craft) infinite;
+}
+
+/* Slow drift on the ambient bloom so the surface never looks frozen */
+@keyframes craft-drift {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -6px, 0) scale(1.04);
+  }
+}
+
+.craft-drift {
+  animation: craft-drift 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .craft-pulse,
+  .craft-drift {
+    animation: none;
+  }
+}
