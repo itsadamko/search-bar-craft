@@ -4,7 +4,9 @@ The same search bar, twice. Left is what a prompt hands you. Right is the same b
 after sitting with it for an evening.
 
 **[Try it →](https://search-bar-craft.vercel.app)** — hover the right one first, the
-still frames undersell it.
+GIF flattens the cursor spotlight and the springs.
+
+![preview](docs/preview.gif)
 
 ## Why
 
